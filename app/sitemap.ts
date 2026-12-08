@@ -8,7 +8,7 @@ import {
   siteUrl
 } from "./seo";
 import { blogPosts } from "./travel-content";
-import { trekDetailList } from "./trek-details";
+import { englishTrekPathOverrides, trekDetailList, trekLanguageAlternates } from "./trek-details";
 import { landingPages } from "./seo-landing-pages";
 import {
   blogIndexLanguageAlternates,
@@ -39,6 +39,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const metaRewriteLastModified = asLastModified("2026-10-15");
   const seoReleaseLastModified = asLastModified("2026-07-21");
   const landingPageLastModified = asLastModified("2026-09-26");
+  // The 3-day landing absorbed the full /treks/3-day-jungle-trek content on this date.
+  const threeDayLandingLastModified = asLastModified("2026-12-08");
   const latestBlogPostDate = new Date(
     Math.max(...blogPosts.map((post) => blogLastModified(post).getTime()))
   );
@@ -72,9 +74,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${siteUrl}/${landingPages.threeDayTrek.slug}`,
-      lastModified: landingPageLastModified,
+      lastModified: threeDayLandingLastModified,
       changeFrequency: "monthly" as const,
-      priority: 0.88
+      priority: 0.88,
+      alternates: {
+        languages: trekLanguageAlternates("3d")
+      }
     },
     ...locales.map((locale) => ({
       url: `${siteUrl}${blogIndexPath(locale)}`,
@@ -128,21 +133,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     // Localized trek detail pages for all 11 treks (indexed product locales only)
     ...trekDetailList.flatMap((page) =>
-      productPageLocales.map((locale) => {
-        const url =
-          locale === defaultLocale
-            ? `${siteUrl}/treks/${page.slug}`
-            : `${siteUrl}/${locale}/treks/${page.slug}`;
-        return {
-          url,
-          lastModified: metaRewriteLastModified,
-          changeFrequency: "monthly" as const,
-          priority: locale === defaultLocale ? 0.78 : 0.72,
-          alternates: {
-            languages: getProductLanguageAlternates(`/treks/${page.slug}`)
-          }
-        };
-      })
+      productPageLocales
+        // English overrides (3-day) are listed above as their landing page.
+        .filter((locale) => !(locale === defaultLocale && englishTrekPathOverrides[page.id]))
+        .map((locale) => {
+          const url =
+            locale === defaultLocale
+              ? `${siteUrl}/treks/${page.slug}`
+              : `${siteUrl}/${locale}/treks/${page.slug}`;
+          return {
+            url,
+            lastModified: metaRewriteLastModified,
+            changeFrequency: "monthly" as const,
+            priority: locale === defaultLocale ? 0.78 : 0.72,
+            alternates: {
+              languages: trekLanguageAlternates(page.id)
+            }
+          };
+        })
     )
   ];
 }

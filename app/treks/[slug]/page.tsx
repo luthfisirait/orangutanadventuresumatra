@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { getProductLanguageAlternates, siteName, siteUrl } from "../../seo";
-import { getTrekDetailBySlug, trekDetailList } from "../../trek-details";
+import { siteName, siteUrl } from "../../seo";
+import { englishTrekDetailList, getTrekDetailBySlug, trekLanguageAlternates } from "../../trek-details";
 import { TrekDetailView } from "../trek-detail-view";
 
 type TrekPageProps = {
@@ -8,7 +8,7 @@ type TrekPageProps = {
 };
 
 export function generateStaticParams() {
-  return trekDetailList.map((page) => ({ slug: page.slug }));
+  return englishTrekDetailList.map((page) => ({ slug: page.slug }));
 }
 
 export async function generateMetadata({ params }: TrekPageProps): Promise<Metadata> {
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: TrekPageProps): Promise<Metad
     description: page.metaDescription,
     alternates: {
       canonical: `/treks/${page.slug}`,
-      languages: getProductLanguageAlternates(`/treks/${page.slug}`)
+      languages: trekLanguageAlternates(page.id)
     },
     openGraph: {
       title: page.metaTitle,

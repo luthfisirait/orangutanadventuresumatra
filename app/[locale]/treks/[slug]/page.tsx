@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { locales, type Locale } from "../../../site-content";
-import { getProductLanguageAlternates, isLocale, productPageRobots, siteName, siteUrl } from "../../../seo";
-import { getTrekDetailBySlug, trekDetailList } from "../../../trek-details";
+import { isLocale, productPageRobots, siteName, siteUrl } from "../../../seo";
+import { getTrekDetailBySlug, trekDetailList, trekLanguageAlternates } from "../../../trek-details";
 import { TrekDetailView } from "../../../treks/trek-detail-view";
 
 type PageProps = {
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description: page.metaDescription,
     alternates: {
       canonical: `/${locale}/treks/${page.slug}`,
-      languages: getProductLanguageAlternates(`/treks/${page.slug}`)
+      languages: trekLanguageAlternates(page.id)
     },
     robots: productPageRobots(locale),
     openGraph: {

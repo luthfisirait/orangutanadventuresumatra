@@ -617,7 +617,7 @@ const informationBlogPosts: BlogPost[] = [
     description:
       "Compare 1-day, 2-day, and 3-day Bukit Lawang orangutan treks by time, price, fitness, camp life, wildlife watching, and river return.",
     date: "2026-07-06",
-    dateModified: "2026-09-29",
+    dateModified: "2026-11-26",
     readingTime: "7 min read",
     image: "/images/trek-duration-comparison.webp",
     imageAlt: "Small group of hikers and local guide trekking along a rainforest mountain ridge in Bukit Lawang",
@@ -654,7 +654,7 @@ const informationBlogPosts: BlogPost[] = [
       {
         title: "When a 1-day trek makes sense",
         paragraphs: [
-          "A 1-day jungle trek works when you arrive with limited time or do not want to camp. You still get a real guided forest day, lunch in the jungle, and a chance to learn wildlife rules from a local guide.",
+          "A [1-day Bukit Lawang jungle trek](/treks/1-day-jungle-trek) works when you arrive with limited time or do not want to camp. You still get a real guided forest day, lunch in the jungle, and a chance to learn wildlife rules from a local guide.",
           "It is not the best fit if Bukit Lawang is the main reason for your Sumatra trip. In that case, staying longer usually gives better value."
         ],
         bullets: [
@@ -666,14 +666,14 @@ const informationBlogPosts: BlogPost[] = [
       {
         title: "When a 2-day trek makes sense",
         paragraphs: [
-          "A 2-day trek is the shortest option that includes a simple jungle night. It gives you the feeling of camp life without needing three full trekking days.",
+          "A [2-day jungle trek with overnight river camp](/treks/2-day-jungle-trek) is the shortest option that includes a simple jungle night. It gives you the feeling of camp life without needing three full trekking days.",
           "This is a practical middle choice for travelers who want more than a day walk but are unsure about fitness, humidity, or sleeping outdoors."
         ]
       },
       {
         title: "Why the 3-day trek is usually best",
         paragraphs: [
-          "The 3-day trek gives the guide more room to adjust the route around weather, river level, group pace, and wildlife movement. It also gives guests more time to settle into forest sounds, riverside meals, and slower observation.",
+          "The [3-day jungle trek](/3-day-bukit-lawang-orangutan-trek) gives the guide more room to adjust the route around weather, river level, group pace, and wildlife movement. It also gives guests more time to settle into forest sounds, riverside meals, and slower observation.",
           "If you are comparing 1-day vs 2-day vs 3-day Bukit Lawang treks for a once-in-a-lifetime orangutan trip, the 3-day option is often worth the extra time."
         ],
         bullets: [
@@ -717,7 +717,7 @@ const informationBlogPosts: BlogPost[] = [
     description:
       "Safety guide for Bukit Lawang solo and female travelers: guides, transport, jungle trekking, rivers, arrivals, private treks, and practical precautions.",
     date: "2026-06-09",
-    dateModified: "2026-10-22",
+    dateModified: "2026-11-26",
     readingTime: "8 min read",
     image: "/images/stock/activity-05.webp",
     imageAlt: "Traveler walking through a green Bukit Lawang village path",
@@ -766,6 +766,18 @@ const informationBlogPosts: BlogPost[] = [
         ]
       },
       {
+        title: "Solo traveler room, single supplement, and camp setup",
+        paragraphs: [
+          "Many solo travelers ask how rooms work in Bukit Lawang and in the jungle. In the village, guesthouses charge per private room rather than per bed, so solo travelers get their own lockable riverside or garden room with private bathroom and Wi-Fi—no forced dorm sharing unless you specifically book a hostel.",
+          "During an overnight trek ([2-day jungle trek](/treks/2-day-jungle-trek) or [3-day jungle trek](/3-day-bukit-lawang-orangutan-trek)), you can either join a small group (with your own sleeping mat and mosquito net under the camp shelter) or book a private trek where only you and your guide team share the campsite. Confirm single-traveler pricing in advance so there are no surprise supplements."
+        ],
+        bullets: [
+          "Village nights: private guesthouse rooms are affordable and widely available.",
+          "Luggage storage: leave your main suitcase safely locked at the guesthouse during the trek.",
+          "Overnight camps: request a dedicated sleeping space or private trek for full privacy."
+        ]
+      },
+      {
         title: "Village and transport precautions",
         paragraphs: [
           "Arriving in daylight makes everything easier. You can find your guesthouse, withdraw cash if needed, meet your guide, and avoid navigating dark village paths with luggage.",
@@ -800,6 +812,10 @@ const informationBlogPosts: BlogPost[] = [
           {
             q: "Will I share a jungle camp with strangers on an overnight trek?",
             a: "Only if you join a shared group. On a private trek the riverside camp is for your group only, and you can request a separate sleeping area. Camps are simple shelters with tarpaulins and mats, and the guide team stays on site through the night."
+          },
+          {
+            q: "Can I get a private room as a solo traveler in Bukit Lawang?",
+            a: "Yes. Village guesthouses offer private lockable rooms for solo travelers with no forced sharing, and we can help arrange a riverside room near the trailhead before and after your trek."
           },
           {
             q: "How do I get from Medan airport to Bukit Lawang safely?",
@@ -4097,37 +4113,48 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "weekend-guide-to-bukit-lawang-from-singapore",
-    title: "The Ultimate Weekend Guide to Bukit Lawang from Singapore & Malaysia",
+    locale: "en",
+    title: "Bukit Lawang Weekend Trip from Singapore & KL (2026 Guide)",
     description:
-      "How to plan a quick weekend getaway from Singapore or Kuala Lumpur to Bukit Lawang for an unforgettable orangutan trekking experience.",
+      "Fly from Singapore (SIN) or KL to Medan (KNO) for a Bukit Lawang orangutan weekend trek. Flight timings, private KNO transfer, and short treks from 55 EUR.",
     date: "2026-05-30",
+    dateModified: "2026-11-26",
     readingTime: "5 min read",
     image: "/images/stock/activity-01.webp",
     imageAlt: "Traveler standing near the river in Bukit Lawang",
     tags: ["Singapore to Sumatra", "weekend trip", "Bukit Lawang travel", "short getaway", "Malaysia"],
+    primaryCtaHref: "/booking",
+    primaryCtaLabel: "Plan a weekend trek",
+    relatedSlugs: [
+      "medan-airport-to-bukit-lawang-transport-options",
+      "1-day-vs-2-day-vs-3-day-bukit-lawang-trek",
+      "sumatra-orangutan-trekking-cost-price-guide-2026"
+    ],
     sections: [
       {
         title: "A quick escape to the jungle",
         paragraphs: [
-          "For travelers based in Singapore or Malaysia, Bukit Lawang offers a complete contrast to city life, and it is closer than you think. A short, direct flight to Medan followed by a drive into North Sumatra puts you right on the edge of the Gunung Leuser National Park.",
-          "This makes it a perfect weekend getaway for nature lovers, couples, or families who want a real jungle experience without burning through all their annual leave."
-        ]
+          "For travelers based in Singapore or Malaysia, Bukit Lawang offers a complete contrast to city life, and it is closer than you think. A short direct flight (~1 hour 15 minutes from Changi) to Medan followed by a private drive into North Sumatra puts you right on the edge of Gunung Leuser National Park.",
+          "This makes it a realistic Friday-to-Sunday or long-weekend getaway for nature lovers, couples, or families who want an ethical wild orangutan experience without burning annual leave."
+        ],
+        callout:
+          "Weekend planning tip: Pair a [private KNO airport transfer](/blog/medan-airport-to-bukit-lawang-transport-options) with a [1-day jungle trek](/treks/1-day-jungle-trek) or [4-hour rainforest walk](/treks/4-hour-jungle-trek)."
       },
       {
         title: "The ideal weekend itinerary",
         paragraphs: [
-          "To maximize your time, take a Friday evening or Saturday morning flight from Changi (SIN) or Kuala Lumpur (KUL) to Kualanamu International Airport (KNO) in Medan. From there, a pre-arranged private car is the fastest way to get you straight to Bukit Lawang in about 3.5 to 4 hours."
+          "To maximize your time, take a Friday evening or early Saturday morning flight from Changi (SIN) or Kuala Lumpur (KUL) to Kualanamu International Airport (KNO) in Medan. From there, a pre-arranged private car takes you directly to Bukit Lawang in about 3.5 to 4 hours."
         ],
         bullets: [
-          "Friday/Saturday: Arrive in Medan, private transfer to Bukit Lawang, check into your riverside guesthouse, and relax.",
-          "Sunday: Join a 1-day or half-day ethical orangutan trek. After lunch in the jungle, transfer back to Medan for an evening flight home."
+          "Friday evening / Saturday morning: Land at KNO, take a pre-booked private car to Bukit Lawang, and check into your riverside guesthouse.",
+          "Saturday or Sunday: Join a [1-day jungle trek](/treks/1-day-jungle-trek) or [4-hour orangutan trek](/treks/4-hour-jungle-trek). After jungle lunch, transfer back to KNO for an evening flight to Singapore or KL."
         ]
       },
       {
         title: "Trekking options for short stays",
         paragraphs: [
-          "If you only have the weekend, a 1-day jungle trek or a 4-hour walk is highly recommended. These shorter treks still give you an excellent chance of spotting semi-wild orangutans, Thomas leaf monkeys, and long-tailed macaques.",
-          "For a more relaxed pace, you can also consider a Village Tour or Bat Cave visit to experience local culture before heading back."
+          "If you only have the weekend, a [1-day jungle trek](/treks/1-day-jungle-trek) (from 70 EUR) or a [4-hour walk](/treks/4-hour-jungle-trek) (from 55 EUR) is the smartest fit. Both still give you a strong chance of spotting semi-wild orangutans, Thomas leaf monkeys, and long-tailed macaques with zero camping gear required.",
+          "If you have a 3-day long weekend, you can even fit in an overnight [2-day jungle trek](/treks/2-day-jungle-trek) or combine a short trek with a Village Tour or Bat Cave visit before heading back. Send your flight arrival time on our [booking page](/booking) to confirm driver and guide timing."
         ]
       },
       {
@@ -4147,7 +4174,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "Realistic 3-day Bukit Lawang jungle trekking itinerary: 2 river camps, wild orangutan tracking, meals, fitness tips, and tube rafting back to the village.",
     date: "2026-05-29",
-    dateModified: "2026-10-07",
+    dateModified: "2026-11-26",
     readingTime: "8 min read",
     image: "/images/stock/activity-07.webp",
     imageAlt: "Rainforest trekking trail near Bukit Lawang",
@@ -4204,6 +4231,20 @@ export const blogPosts: BlogPost[] = [
           "Includes two scenic nights in riverside jungle camps",
           "Includes full meals, fresh fruit, national park permits, and tube rafting return"
         ]
+      },
+      {
+        title: "Planning 3 days from Medan to Bukit Lawang",
+        paragraphs: [
+          "If you only have 3 full days from Medan or Kualanamu Airport (KNO) for an orangutan trip, remember that the road transfer between Medan and Bukit Lawang takes about 3.5 to 4 hours each way. Many travelers arrive in Bukit Lawang the evening before Day 1, or choose a [2-day jungle trek](/treks/2-day-jungle-trek) when flying in on Day 1 and out on Day 3."
+        ],
+        table: {
+          caption: "3-day Medan to Bukit Lawang orangutan trip options",
+          columns: ["Available time from Medan", "Best trek format", "How the 3 days work"],
+          rows: [
+            ["3 days door-to-door from Medan/KNO", "2-Day / 1-Night Jungle Trek + KNO transfer", "Day 1 Medan → Bukit Lawang; Day 2–3 overnight trek + return to Medan"],
+            ["3 full days in Bukit Lawang (arrive night before)", "Classic 3-Day / 2-Night Jungle Trek", "Three trail days, two jungle river camps, tube rafting return on Day 3"]
+          ]
+        }
       },
       {
         title: "Trail terrain, humidity, and fitness required",
@@ -4318,9 +4359,9 @@ export const blogPosts: BlogPost[] = [
     slug: "best-time-to-visit-bukit-lawang-from-europe",
     title: "Best Time to Visit Bukit Lawang to See Orangutans",
     description:
-      "Month-by-month weather and wildlife guide for Bukit Lawang: rainfall, river levels, trail conditions, rafting, crowds, and the best months to trek.",
+      "Best time to see orangutans in Sumatra & Bukit Lawang: May–Sep is driest, Mar–Apr & Oct are quietest, and wild sightings happen year-round (month-by-month guide).",
     date: "2026-05-29",
-    dateModified: "2026-10-05",
+    dateModified: "2026-11-26",
     readingTime: "9 min read",
     image: "/images/blog-best-time.webp",
     imageAlt: "Orangutan in the green rainforest canopy of Bukit Lawang",
@@ -4374,7 +4415,7 @@ export const blogPosts: BlogPost[] = [
         title: "Does the season change your chance of seeing orangutans?",
         paragraphs: [
           "Not in the way most travelers expect. Orangutans in Gunung Leuser move toward fruiting trees, and fruiting is patchy across the year rather than tied to one tourist season. Guides read fresh nests and feeding signs on the day, which matters far more than the month you booked.",
-          "Trek length has a bigger effect than season. A [2-day](/treks/2-day-jungle-trek) or [3-day trek](/treks/3-day-jungle-trek) covers more forest and more hours in habitat than a 4-hour walk, so it simply gives more chances. No ethical operator can guarantee a sighting in any month."
+          "Trek length has a bigger effect than season. A [2-day](/treks/2-day-jungle-trek) or [3-day trek](/3-day-bukit-lawang-orangutan-trek) covers more forest and more hours in habitat than a 4-hour walk, so it simply gives more chances. No ethical operator can guarantee a sighting in any month."
         ],
         bullets: [
           "Longer trek, more forest hours, more chances.",

@@ -27,6 +27,7 @@ assert(home.includes("Ethical Bukit Lawang Trekking"), "homepage title not rewri
 assert(home.includes('<html lang="en"'), "root homepage is not explicitly English");
 assert(!home.includes("Aventure éducative avec les orangs-outans"), "root homepage leaked French content");
 assert(home.includes('id="set-document-language"'), "document language bootstrap is not rendered");
+assert(!home.includes('"Sumatra orangutan tours"'), "homepage JSON-LD still includes Sumatra orangutan tours");
 const homeGraph = jsonLd(home)[0]?.["@graph"] ?? [];
 const business = homeGraph.find((node) => {
   const type = node["@type"];
@@ -56,6 +57,10 @@ assert(
   "tour page H1 not aligned with the GSC query"
 );
 assert(
+  tour.includes("Compare Sumatra orangutan tours by length and price"),
+  "tour page comparison H2 missing consolidated phrase"
+);
+assert(
   (tour.match(/href="\/sumatra-orangutan-tour"[^>]*>Tours &amp; prices/g) ?? []).length >= 2,
   "header and footer do not link to the tour landing page"
 );
@@ -72,12 +77,22 @@ assert(graph.some((n) => n["@type"] === "BreadcrumbList"), "tour page missing Br
 
 // Localized snippets must reach the rendered HTML, not just the source files.
 const frenchHome = await get("/fr");
-assert(frenchHome.includes("Aventure éducative avec les orangs-outans"), "FR title or H1 not rendered");
+assert(
+  frenchHome.includes("Trek Orang-Outan Sumatra à Bukit Lawang") &&
+    frenchHome.includes("Trek orang-outan à Bukit Lawang, Sumatra"),
+  "FR title or H1 not rendered"
+);
 assert(frenchHome.includes('<main lang="fr"'), "FR main content is missing its language attribute");
 const germanHome = await get("/de");
 assert(germanHome.includes("Feste Preise"), "DE meta description not rendered");
 assert(germanHome.includes("Orang-Utan Trekking in Bukit Lawang, Sumatra"), "DE H1 not localized");
 assert((await get("/nl")).includes("Orang-oetan trekking in Bukit Lawang, Sumatra"), "NL H1 not localized");
+
+// Thin zh/id product pages stay reachable for visitors with noindex,follow.
+for (const noindexPath of ["/id/treks", "/zh/booking", "/zh/essential-information"]) {
+  const html = await get(noindexPath);
+  assert(/name="robots"\s+content="noindex,\s*follow"/i.test(html), `${noindexPath} missing noindex,follow`);
+}
 
 // FAQ schema on the planning page must match the visible FAQ.
 const essential = jsonLd(await get("/essential-information"))[0]["@graph"];
@@ -122,11 +137,45 @@ assert(
   "legacy French post redirects to the wrong URL"
 );
 
+// One English 3-day page: the old trek URL redirects to the indexed landing, which now carries the
+// trek's route, inclusions, and packing list, and pairs with the localized trek pages via hreflang.
+const oldThreeDay = await fetch(`${BASE}/treks/3-day-jungle-trek`, { redirect: "manual" });
+assert(
+  oldThreeDay.status === 308 || oldThreeDay.status === 301,
+  `/treks/3-day-jungle-trek returned ${oldThreeDay.status}`
+);
+assert(
+  oldThreeDay.headers.get("location")?.endsWith("/3-day-bukit-lawang-orangutan-trek"),
+  "old 3-day trek URL redirects to the wrong page"
+);
+const threeDayLanding = await get("/3-day-bukit-lawang-orangutan-trek");
+assert(
+  threeDayLanding.includes("Day 1: Deep into the habitat") &&
+    threeDayLanding.includes("What&#x27;s included") &&
+    threeDayLanding.includes('id="trek-details"'),
+  "3-day landing missing the merged trek route and inclusions"
+);
+assert(!threeDayLanding.includes('href="/treks/3-day-jungle-trek"'), "3-day landing still links the redirected URL");
+assert(
+  /hrefLang="de" href="https:\/\/orangutanadventuresumatra\.com\/de\/treks\/3-day-jungle-trek"/i.test(threeDayLanding),
+  "3-day landing missing de hreflang to the localized trek page"
+);
+const deThreeDay = await get("/de/treks/3-day-jungle-trek");
+assert(
+  /hrefLang="en" href="https:\/\/orangutanadventuresumatra\.com\/3-day-bukit-lawang-orangutan-trek"/i.test(deThreeDay),
+  "de 3-day trek hreflang en does not point at the landing"
+);
+assert(!(await get("/treks")).includes('href="/treks/3-day-jungle-trek"'), "/treks hub still links the redirected URL");
+
 const sitemap = await get("/sitemap.xml");
 assert(sitemap.includes("2026-10-11") || sitemap.includes("2026-10-05") || sitemap.includes("2026-09-29"), "sitemap lastmod not bumped");
 assert(
   !sitemap.includes("how-to-get-to-bukit-lawang-from-medan"),
   "merged post still listed in sitemap"
+);
+assert(
+  !sitemap.includes("<loc>https://orangutanadventuresumatra.com/treks/3-day-jungle-trek</loc>"),
+  "redirected English 3-day trek URL still listed in sitemap"
 );
 
 // Pillar 2 & 4: New Gunung Leuser National Park guide, DE/FR seasonality translations, and callouts

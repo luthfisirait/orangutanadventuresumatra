@@ -1,4 +1,4 @@
-import { siteName } from "./seo";
+import { absoluteUrl, getProductLanguageAlternates, siteName } from "./seo";
 import { siteText, trekBase, trekMetaLocalized, type Locale, type TrekId } from "./site-content";
 import { trekI18n, trekLabels } from "./content/trek-details-i18n";
 
@@ -49,9 +49,26 @@ const trekBaseById = Object.fromEntries(trekBase.map((trek) => [trek.id, trek]))
   (typeof trekBase)[number]
 >;
 
+// English treks whose detail lives on a landing page instead of /treks/{slug}. The 3-day trek had
+// three pages chasing one query; the landing was the only indexed one and was climbing (GSC, Dec
+// 2026), so /treks/3-day-jungle-trek now redirects there (next.config.mjs). Other locales keep
+// their /{locale}/treks/{slug} pages and point their "en" hreflang at the landing.
+export const englishTrekPathOverrides: Partial<Record<TrekId, string>> = {
+  "3d": "/3-day-bukit-lawang-orangutan-trek"
+};
+
 export function trekDetailHref(id: TrekId, locale: Locale = "en") {
+  const englishOverride = englishTrekPathOverrides[id];
+  if (locale === "en" && englishOverride) return englishOverride;
   const prefix = locale === "en" ? "" : `/${locale}`;
   return `${prefix}/treks/${trekSlugs[id]}`;
+}
+
+export function trekLanguageAlternates(id: TrekId): Record<string, string> {
+  const alternates = getProductLanguageAlternates(`/treks/${trekSlugs[id]}`);
+  const englishOverride = englishTrekPathOverrides[id];
+  if (!englishOverride) return alternates;
+  return { ...alternates, en: absoluteUrl(englishOverride), "x-default": absoluteUrl(englishOverride) };
 }
 
 export function trekBookingHref(id: TrekId, locale: Locale = "en") {
@@ -140,6 +157,9 @@ export const trekDetailPages: Record<TrekId, TrekDetail> = {
 };
 
 export const trekDetailList = Object.values(trekDetailPages);
+
+// English /treks/{slug} pages that are actually served (overridden treks redirect elsewhere).
+export const englishTrekDetailList = trekDetailList.filter((page) => !englishTrekPathOverrides[page.id]);
 
 export function getTrekDetailById(id: TrekId, locale: Locale = "en"): TrekDetail {
   return buildTrekDetail(id, locale);

@@ -7,17 +7,6 @@ const nextConfig = {
   async redirects() {
     return [
       {
-        source: "/:path*",
-        has: [
-          {
-            type: "host",
-            value: "www.orangutanadventuresumatra.com"
-          }
-        ],
-        destination: "https://orangutanadventuresumatra.com/:path*",
-        permanent: true
-      },
-      {
         source: "/bukit-lawang-orangutan-trekking",
         destination: "/",
         permanent: true
@@ -26,6 +15,13 @@ const nextConfig = {
         // Merged into the fuller transport guide to stop the two posts splitting the same query.
         source: "/blog/how-to-get-to-bukit-lawang-from-medan",
         destination: "/blog/medan-airport-to-bukit-lawang-transport-options",
+        permanent: true
+      },
+      {
+        // One English page for the 3-day trek: the indexed landing absorbed this page's itinerary,
+        // inclusions, and packing list (Dec 2026). Localized /{locale}/treks/3-day-jungle-trek stay.
+        source: "/treks/3-day-jungle-trek",
+        destination: "/3-day-bukit-lawang-orangutan-trek",
         permanent: true
       },
       {

@@ -8,7 +8,13 @@ import type { GoogleReviewsData } from "./google-reviews";
 import { StaticFooter, StaticHeader } from "./site-chrome";
 import { absoluteUrl, siteName, siteUrl } from "./seo";
 import { siteText, trekBase, type TrekId } from "./site-content";
-import { trekBookingHref, trekDetailHref } from "./trek-details";
+import {
+  getTrekDetailById,
+  trekBookingHref,
+  trekDetailHref,
+  trekLanguageAlternates,
+  type TrekDetailSection
+} from "./trek-details";
 import { bookingWhatsappUrl } from "./travel-content";
 
 type LandingSection = {
@@ -42,6 +48,9 @@ type LandingPage = {
   sections: LandingSection[];
   faq: Array<{ q: string; a: string }>;
   relatedLinks: Array<{ href: string; label: string }>;
+  // Set when this landing is the English home of a trek: renders that trek's route, inclusions,
+  // and packing list, and links the localized trek pages as hreflang alternates.
+  trekDetailId?: TrekId;
 };
 
 // Trek prices live as display labels ("170 EUR pp"); schema.org Offer wants a bare number.
@@ -292,8 +301,10 @@ const landingPages: Record<string, LandingPage> = {
         a: "Yes. Private 3-day packages are available."
       }
     ],
+    trekDetailId: "3d",
     relatedLinks: [
-      { href: "/treks/3-day-jungle-trek", label: "Full 3-day jungle trek details: inclusions and packing list" },
+      { href: "/treks/2-day-jungle-trek", label: "Shorter option: 2-day jungle trek" },
+      { href: "/treks/4-day-jungle-trek", label: "Longer option: 4-day jungle trek" },
       { href: "/sumatra-orangutan-tour", label: "Sumatra orangutan tour" },
       { href: "/blog/3-day-bukit-lawang-jungle-trek-itinerary", label: "Read the day-by-day 3-day itinerary" },
       { href: "/", label: "Bukit Lawang orangutan trekking" },
@@ -308,7 +319,8 @@ function metadataForLandingPage(page: LandingPage): Metadata {
     title: page.metaTitle,
     description: page.metaDescription,
     alternates: {
-      canonical: `/${page.slug}`
+      canonical: `/${page.slug}`,
+      ...(page.trekDetailId ? { languages: trekLanguageAlternates(page.trekDetailId) } : {})
     },
     keywords: [
       ...(page.keywords ?? []),
@@ -354,6 +366,17 @@ function LandingPageView({
     trek: trekById[option.id],
     content: siteText.en.treks[option.id]
   }));
+  const pagePath = `/${page.slug}`;
+  const trekDetail = page.trekDetailId ? getTrekDetailById(page.trekDetailId, "en") : null;
+  const trekDetailSections: TrekDetailSection[] = trekDetail
+    ? [
+        {
+          title: `${trekDetail.title} at a glance`,
+          bullets: trekDetail.profile.map((item) => `${item.label}: ${item.value}`)
+        },
+        ...trekDetail.sections
+      ]
+    : [];
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -534,10 +557,17 @@ function LandingPageView({
                   </div>
                 </dl>
                 <div className="landing-route-actions">
-                  <Link className="landing-route-detail" href={trekDetailHref(option.id)}>
-                    View trek details
-                    <ArrowRight size={16} />
-                  </Link>
+                  {trekDetailHref(option.id) === pagePath ? (
+                    <a className="landing-route-detail" href="#trek-details">
+                      See route and inclusions
+                      <ArrowRight size={16} />
+                    </a>
+                  ) : (
+                    <Link className="landing-route-detail" href={trekDetailHref(option.id)}>
+                      View trek details
+                      <ArrowRight size={16} />
+                    </Link>
+                  )}
                   <TrackedLink
                     className="primary-button"
                     href={trekBookingHref(option.id)}
@@ -555,6 +585,29 @@ function LandingPageView({
             ))}
           </ol>
         </section>
+
+        {trekDetailSections.length > 0 ? (
+          <div className="resource-grid landing-resource-grid" id="trek-details">
+            {trekDetailSections.map((section) => (
+              <article className="info-block" key={section.title}>
+                <h2>{section.title}</h2>
+                {section.paragraphs?.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+                {section.bullets ? (
+                  <ul>
+                    {section.bullets.map((bullet) => (
+                      <li key={bullet}>
+                        <Check size={16} />
+                        {bullet}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </article>
+            ))}
+          </div>
+        ) : null}
 
         <div className="resource-grid landing-resource-grid">
           {page.sections.map((section) => (

@@ -3,7 +3,7 @@ import type { LocaleContent } from "../../site-content";
 export const de = {
   metaTitle: "Orang-Utan Trekking Sumatra | Bukit Lawang Dschungeltouren",
   metaDescription:
-    "Ethisches Orang-Utan Trekking in Bukit Lawang mit lokalem Guide. 1 bis 5 Tage Dschungel-Abenteuer im Gunung Leuser Nationalpark. Feste Preise, WhatsApp-Buchung.",
+    "Ethisches Orang-Utan Trekking & mehrtägige Tour in Bukit Lawang mit lokalem Guide. 1 bis 5 Tage Dschungel-Abenteuer im Gunung Leuser. Feste Preise ab 55 €.",
   nav: { treks: "Treks", experience: "Erlebnis", guides: "Guide", faq: "FAQ", contact: "Kontakt" },
   hero: {
     eyebrow: "Ethisches Trekking im Gunung-Leuser-Nationalpark",
