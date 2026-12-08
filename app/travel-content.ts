@@ -30,7 +30,11 @@ export type BlogPost = {
 };
 
 export const contactEmail = "support@orangutanadventuresumatra.com";
-export const googleMapsUrl = "https://maps.app.goo.gl/EKrG3TFNG363k4jY7";
+// Google Business Profile "Orangutan Adventure Sumatra" (website + WhatsApp match this site).
+// Keep googlePlaceId and googleMapsUrl on the same listing. Old place ID ChIJS31PWUi3MDAROGeKKv9taag
+// and short link maps.app.goo.gl/EKrG3TFNG363k4jY7 now resolve to another operator's listing.
+export const googlePlaceId = "ChIJHw8KeT-3MDARiPtvjjfphWA";
+export const googleMapsUrl = "https://maps.google.com/?cid=6955221624365775752";
 export const googleBusinessProfileUrl = "https://www.google.com/search?kgmid=/g/11npclkk1m";
 export const googleKnowledgeGraphId = "/g/11npclkk1m";
 export const brandInstagramHandle = "@orangutanadventuresumatra";

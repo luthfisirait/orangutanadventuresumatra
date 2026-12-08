@@ -1,4 +1,4 @@
-import { googleMapsUrl } from "./travel-content";
+import { googleMapsUrl, googlePlaceId } from "./travel-content";
 
 const DEFAULT_DISPLAY_LIMIT = 3;
 const DEFAULT_MIN_TEXT_LENGTH = 45;
@@ -132,10 +132,12 @@ export async function getGoogleReviewsData({
   throwOnError?: boolean;
 } = {}): Promise<GoogleReviewsData> {
   const apiKey = process.env.GOOGLE_PLACES_API_KEY;
-  const placeId = process.env.GOOGLE_PLACE_ID;
+  // Place ID lives in code next to googleMapsUrl so the reviews widget and the Maps link
+  // can never point at different listings (a stale GOOGLE_PLACE_ID env var caused exactly that).
+  const placeId = googlePlaceId;
   const cacheSeconds = getGoogleReviewsCacheSeconds();
 
-  if (!apiKey || !placeId) {
+  if (!apiKey) {
     return googleReviewsFallback(false);
   }
 

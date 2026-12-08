@@ -24,7 +24,7 @@ Google Places reviews:
 
 1. Enable Places API in Google Cloud and make sure billing is enabled.
 2. Copy .env.example to .env.local.
-3. Fill GOOGLE_PLACES_API_KEY and GOOGLE_PLACE_ID.
+3. Fill GOOGLE_PLACES_API_KEY. The place ID is hardcoded as googlePlaceId in app/travel-content.ts, next to googleMapsUrl, so both always point at the same Google Business Profile listing.
 4. Start the site and check /api/reviews. If configured correctly, the homepage testimonial section will show up to 3 Google reviews with 5 stars and comments. Profile photos appear automatically when Google returns profile_photo_url.
 
 Review display settings:
