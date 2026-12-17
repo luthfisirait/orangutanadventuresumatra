@@ -1,3 +1,5 @@
+import { permitFeeYear, priceYear } from "./content/price-year";
+
 export type ContentSection = {
   title: string;
   paragraphs?: readonly string[];
@@ -469,9 +471,9 @@ const informationBlogPosts: BlogPost[] = [
   {
     slug: "sumatra-orangutan-trekking-cost-price-guide-2026",
     locale: "en",
-    title: "Sumatra Orangutan Trekking Cost and Price Guide 2026",
+    title: `Sumatra Orangutan Trekking Cost and Price Guide ${priceYear}`,
     description:
-      "Updated 2026 guide to Bukit Lawang orangutan trekking prices, what is usually included, and extra costs to plan before booking.",
+      `Updated ${priceYear} guide to Bukit Lawang orangutan trekking prices, what is usually included, and extra costs to plan before booking.`,
     date: "2026-06-09",
     dateModified: "2026-09-17",
     readingTime: "9 min read",
@@ -481,7 +483,7 @@ const informationBlogPosts: BlogPost[] = [
       "Sumatra orangutan trekking cost",
       "Bukit Lawang trekking cost",
       "Sumatra orangutan trek price",
-      "2026 price guide"
+      `${priceYear} price guide`
     ],
     primaryCtaHref: "/sumatra-orangutan-tour",
     primaryCtaLabel: "Check prices and send your dates",
@@ -494,12 +496,12 @@ const informationBlogPosts: BlogPost[] = [
     translationKey: "sumatra-orangutan-trekking-cost-2026",
     sections: [
       {
-        title: "2026 price snapshot",
+        title: `${priceYear} price snapshot`,
         paragraphs: [
-          "The prices below are the current Orangutan Adventure Sumatra package prices shown on this website for 2026. Always confirm final inclusions, guide availability, permit handling, transport, accommodation, and river conditions before paying a deposit."
+          `The prices below are the current Orangutan Adventure Sumatra package prices shown on this website for ${priceYear}. Always confirm final inclusions, guide availability, permit handling, transport, accommodation, and river conditions before paying a deposit.`
         ],
         table: {
-          caption: "Bukit Lawang trekking prices shown on this website for 2026",
+          caption: `Bukit Lawang trekking prices shown on this website for ${priceYear}`,
           columns: ["Package", "Duration", "Price"],
           rows: [
             ["Jungle trek", "4 hours", "55 EUR per person"],
@@ -536,7 +538,7 @@ const informationBlogPosts: BlogPost[] = [
           "The booking form uses a 30% deposit. The examples below show how that works before any transport, accommodation, or custom add-ons are confirmed."
         ],
         table: {
-          caption: "Example 30% deposits from the listed 2026 package prices",
+          caption: `Example 30% deposits from the listed ${priceYear} package prices`,
           columns: ["Example booking", "Package total", "30% deposit"],
           rows: [
             ["1 person, 1-day trek", "70 EUR", "21 EUR"],
@@ -1343,7 +1345,7 @@ const translatedInformationBlogPosts: BlogPost[] = [
   {
     slug: "de-sumatra-orang-utan-trekking-kosten-2026",
     locale: "de",
-    title: "Sumatra Orang-Utan Trekking Kosten 2026: Preisguide für Bukit Lawang",
+    title: `Sumatra Orang-Utan Trekking Kosten ${priceYear}: Preisguide für Bukit Lawang`,
     description:
       "Aktuelle Orientierung zu Preisen, Inklusivleistungen und Zusatzkosten für Orang-Utan-Trekking in Bukit Lawang.",
     date: "2026-06-09",
@@ -1351,17 +1353,17 @@ const translatedInformationBlogPosts: BlogPost[] = [
     readingTime: "7 Min. Lesezeit",
     image: "/images/stock/activity-11.webp",
     imageAlt: "Trekkinggruppe im Regenwald von Bukit Lawang",
-    tags: ["Orang-Utan Trekking Kosten", "Bukit Lawang Preise", "Sumatra 2026", "versteckte Kosten Bukit Lawang"],
+    tags: ["Orang-Utan Trekking Kosten", "Bukit Lawang Preise", `Sumatra ${priceYear}`, "versteckte Kosten Bukit Lawang"],
     translationKey: "sumatra-orangutan-trekking-cost-2026",
     sections: [
       {
-        title: "Preisüberblick 2026",
+        title: `Preisüberblick ${priceYear}`,
         paragraphs: [
           "Die aktuellen Paketpreise auf dieser Website reichen von 55 EUR pro Person für einen 4-Stunden-Trek bis 320 EUR pro Person für einen 5-Tage-Trek. Private Eco-Jungle-Pakete starten bei 280 EUR pro Person.",
           "Bestätige Inklusivleistungen, Guide-Verfügbarkeit, Permit-Organisation, Transport, Unterkunft und Flussbedingungen immer vor der Anzahlung."
         ],
         table: {
-          caption: "Trekkingpreise für Bukit Lawang 2026",
+          caption: `Trekkingpreise für Bukit Lawang ${priceYear}`,
           columns: ["Paket", "Dauer", "Preis"],
           rows: [
             ["Dschungeltrek", "4 Stunden", "55 EUR pro Person"],
@@ -1730,27 +1732,27 @@ const translatedInformationBlogPosts: BlogPost[] = [
   {
     slug: "fr-prix-trek-orang-outan-sumatra-2026",
     locale: "fr",
-    title: "Prix du trek orang-outan à Sumatra en 2026 : guide des coûts",
+    title: `Prix du trek orang-outan à Sumatra en ${priceYear} : guide des coûts`,
     description:
-      "Guide 2026 des prix de trek à Bukit Lawang, inclusions habituelles, frais extras et acompte.",
+      `Guide ${priceYear} des prix de trek à Bukit Lawang, inclusions habituelles, frais extras et acompte.`,
     date: "2026-06-09",
     dateModified: "2026-09-17",
     readingTime: "7 min de lecture",
     image: "/images/stock/activity-11.webp",
     imageAlt: "Groupe de trek dans la forêt de Sumatra",
-    tags: ["prix trek orang-outan", "Bukit Lawang prix", "Sumatra 2026", "frais cachés Bukit Lawang"],
+    tags: ["prix trek orang-outan", "Bukit Lawang prix", `Sumatra ${priceYear}`, "frais cachés Bukit Lawang"],
     primaryCtaHref: "/fr#treks",
     primaryCtaLabel: "Voir les treks à Bukit Lawang",
     translationKey: "sumatra-orangutan-trekking-cost-2026",
     sections: [
       {
-        title: "Prix 2026",
+        title: `Prix ${priceYear}`,
         paragraphs: [
           "Les prix actuels affichés sur ce site vont de 55 EUR par personne pour un trek de 4 heures à 320 EUR par personne pour un trek de 5 jours. Les forfaits privés commencent à 280 EUR par personne.",
           "Confirme toujours les inclusions, le guide, l’organisation des permis, le transport, l’hébergement et l’état de la rivière avant de verser l’acompte."
         ],
         table: {
-          caption: "Prix des treks à Bukit Lawang en 2026",
+          caption: `Prix des treks à Bukit Lawang en ${priceYear}`,
           columns: ["Forfait", "Durée", "Prix"],
           rows: [
             ["Trek jungle", "4 heures", "55 EUR par personne"],
@@ -2119,25 +2121,25 @@ const translatedInformationBlogPosts: BlogPost[] = [
   {
     slug: "nl-orang-oetan-trekking-sumatra-kosten-2026",
     locale: "nl",
-    title: "Kosten voor orang-oetan trekking in Sumatra in 2026",
+    title: `Kosten voor orang-oetan trekking in Sumatra in ${priceYear}`,
     description:
-      "Overzicht van Bukit Lawang trekprijzen, inbegrepen onderdelen, extra kosten en aanbetaling in 2026.",
+      `Overzicht van Bukit Lawang trekprijzen, inbegrepen onderdelen, extra kosten en aanbetaling in ${priceYear}.`,
     date: "2026-06-09",
     dateModified: "2026-09-17",
     readingTime: "7 min leestijd",
     image: "/images/stock/activity-11.webp",
     imageAlt: "Trekkinggroep in het regenwoud van Sumatra",
-    tags: ["orang-oetan trekking kosten", "Bukit Lawang prijzen", "Sumatra 2026", "verborgen kosten Bukit Lawang"],
+    tags: ["orang-oetan trekking kosten", "Bukit Lawang prijzen", `Sumatra ${priceYear}`, "verborgen kosten Bukit Lawang"],
     translationKey: "sumatra-orangutan-trekking-cost-2026",
     sections: [
       {
-        title: "Prijsindicatie 2026",
+        title: `Prijsindicatie ${priceYear}`,
         paragraphs: [
           "De actuele pakketprijzen op deze site lopen van 55 EUR per persoon voor een trek van 4 uur tot 320 EUR per persoon voor een trek van 5 dagen. Privépakketten starten bij 280 EUR per persoon.",
           "Bevestig altijd wat er inbegrepen is, wie de gids is, hoe de permit geregeld wordt en hoe transport, accommodatie en de rivierstand zitten voordat je de aanbetaling doet."
         ],
         table: {
-          caption: "Trekprijzen Bukit Lawang 2026",
+          caption: `Trekprijzen Bukit Lawang ${priceYear}`,
           columns: ["Pakket", "Duur", "Prijs"],
           rows: [
             ["Jungletrek", "4 uur", "55 EUR per persoon"],
@@ -2962,24 +2964,24 @@ const translatedInformationBlogPosts: BlogPost[] = [
 {
     slug: "zh-sumatra-orangutan-trekking-cost-2026",
     locale: "zh",
-    title: "2026年苏门答腊红毛猩猩徒步费用：武吉拉旺价格全指南",
+    title: `${priceYear}年苏门答腊红毛猩猩徒步费用：武吉拉旺价格全指南`,
     description: "最新透明指导：武吉拉旺红毛猩猩徒步套餐价格、包含项目、潜在额外支出及预订注意事项。",
     date: "2026-06-09",
     dateModified: "2026-09-17",
     readingTime: "7 分钟阅读",
     image: "/images/stock/activity-11.webp",
     imageAlt: "武吉拉旺热带雨林中的徒步队伍",
-    tags: ["红毛猩猩徒步费用", "武吉拉旺价格", "苏门答腊旅游2026", "热带雨林徒步预算"],
+    tags: ["红毛猩猩徒步费用", "武吉拉旺价格", `苏门答腊旅游${priceYear}`, "热带雨林徒步预算"],
     translationKey: "sumatra-orangutan-trekking-cost-2026",
     sections: [
       {
-        title: "2026年套餐价格一览",
+        title: `${priceYear}年套餐价格一览`,
         paragraphs: [
           "本网站展示的最新透明套餐价格从4小时快速徒步的每人55欧元，到5天4晚深度探险的每人320欧元不等。私人生态雨林全包套餐从每人280欧元起。",
           "在支付定金前，请务必与我们确认包含项目、向导档期、国家公园许可证、交通接送与河流漂流条件。"
         ],
         table: {
-          caption: "2026年武吉拉旺徒步套餐参考价格",
+          caption: `${priceYear}年武吉拉旺徒步套餐参考价格`,
           columns: ["套餐名称", "行程时长", "参考价格"],
           rows: [
             ["热带雨林徒步", "4小时", "每人 55 EUR"],
@@ -3441,7 +3443,7 @@ const translatedInformationBlogPosts: BlogPost[] = [
 {
     slug: "id-biaya-trekking-orangutan-sumatera-2026",
     locale: "id",
-    title: "Biaya Trekking Orangutan Sumatra 2026: Panduan Harga Lengkap Bukit Lawang",
+    title: `Biaya Trekking Orangutan Sumatra ${priceYear}: Panduan Harga Lengkap Bukit Lawang`,
     description: "Panduan transparan seputar harga paket, fasilitas termasuk, biaya tambahan transportasi, dan tips memesan trekking di Bukit Lawang.",
     date: "2026-06-09",
     dateModified: "2026-09-17",
@@ -3451,19 +3453,19 @@ const translatedInformationBlogPosts: BlogPost[] = [
     tags: [
       "Biaya Trekking Orangutan",
       "Harga Wisata Bukit Lawang",
-      "Wisata Sumatra 2026",
+      `Wisata Sumatra ${priceYear}`,
       "Paket Tur Hutan"
     ],
     translationKey: "sumatra-orangutan-trekking-cost-2026",
     sections: [
       {
-        title: "Rincian Harga Paket 2026",
+        title: `Rincian Harga Paket ${priceYear}`,
         paragraphs: [
           "Harga paket resmi yang tercantum di situs ini berkisar mulai dari 55 EUR per orang untuk jalan santai 4 jam, hingga 320 EUR per orang untuk ekspedisi 5 hari 4 malam. Paket eko privat eksklusif mulai dari 280 EUR per orang.",
           "Sebelum melakukan pembayaran deposit, selalu pastikan rincian fasilitas termasuk, jadwal pemandu, pengurusan izin TNGL, transportasi mobil, dan kondisi debit air sungai."
         ],
         table: {
-          caption: "Daftar Harga Paket Trekking Bukit Lawang 2026",
+          caption: `Daftar Harga Paket Trekking Bukit Lawang ${priceYear}`,
           columns: ["Nama Paket", "Durasi Waktu", "Estimasi Harga"],
           rows: [
             ["Trekking Hutan Singkat", "4 Jam", "55 EUR per orang"],
@@ -4114,7 +4116,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "weekend-guide-to-bukit-lawang-from-singapore",
     locale: "en",
-    title: "Bukit Lawang Weekend Trip from Singapore & KL (2026 Guide)",
+    title: `Bukit Lawang Weekend Trip from Singapore & KL (${priceYear} Guide)`,
     description:
       "Fly from Singapore (SIN) or KL to Medan (KNO) for a Bukit Lawang orangutan weekend trek. Flight timings, private KNO transfer, and short treks from 55 EUR.",
     date: "2026-05-30",
@@ -4516,9 +4518,9 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "gunung-leuser-national-park-permit-fees-rules-guide",
     locale: "en",
-    title: "Gunung Leuser National Park: Permit Fees, Rules & Guide Regulations (2026 Guide)",
+    title: `Gunung Leuser National Park: Permit Fees, Rules & Guide Regulations (${permitFeeYear} Guide)`,
     description:
-      "Official 2026 guide to Gunung Leuser National Park entrance permits, TNGL fees, certified HPI guide rules, ethical wildlife distances, and ranger checkpoints.",
+      `Official ${permitFeeYear} guide to Gunung Leuser National Park entrance permits, TNGL fees, certified HPI guide rules, ethical wildlife distances, and ranger checkpoints.`,
     date: "2026-10-05",
     dateModified: "2026-10-05",
     readingTime: "8 min read",
@@ -4540,7 +4542,7 @@ export const blogPosts: BlogPost[] = [
     ],
     sections: [
       {
-        title: "Official 2026 permit snapshot & entrance requirements",
+        title: `Official ${permitFeeYear} permit snapshot & entrance requirements`,
         paragraphs: [
           "Gunung Leuser National Park (Taman Nasional Gunung Leuser or TNGL) is a UNESCO World Heritage site protecting one of the last remaining rainforest habitats for the critically endangered Sumatran orangutan (Pongo abelii). To protect this fragile ecosystem, the Indonesian Ministry of Environment and Forestry (KLHK) enforces mandatory entry permits and guide ratios.",
           "Every visitor entering the park from Bukit Lawang must hold a valid park permit and be accompanied by a licensed local guide registered with the Indonesian Tour Guide Association (HPI - Himpunan Pramuwisata Indonesia)."
@@ -4548,7 +4550,7 @@ export const blogPosts: BlogPost[] = [
         callout:
           "Quick Answer: Official Gunung Leuser National Park entry permits cost 150,000 IDR per person per day on weekdays (approx. 9 EUR) and 225,000 IDR on Sundays and Indonesian public holidays (approx. 13.50 EUR). When booking a package with Orangutan Adventure Sumatra, all official permits, camera registrations, and checkpoint taxes are handled and included in your total price.",
         table: {
-          caption: "Official Gunung Leuser National Park entrance fees and rates for 2026",
+          caption: `Official Gunung Leuser National Park entrance fees and rates for ${permitFeeYear}`,
           columns: ["Permit / Fee Type", "Official Rate (IDR)", "Approximate EUR", "Regulations"],
           rows: [
             ["International Visitor Entry (Weekday)", "150,000 IDR / day", "~9 EUR", "Required for all non-Indonesian passport holders"],

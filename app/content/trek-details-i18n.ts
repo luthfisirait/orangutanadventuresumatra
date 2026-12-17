@@ -1,4 +1,5 @@
 import type { Locale, TrekId } from "../site-content";
+import { priceYear } from "./price-year";
 
 export type LocalizedTrekInput = {
   heroKicker: string;
@@ -65,7 +66,7 @@ export const trekLabels: Record<
       price: "Price",
       bestFor: "Best for"
     },
-    pageTitle: "Bukit Lawang Orangutan Trekking Packages: Prices & Itineraries 2026",
+    pageTitle: `Bukit Lawang Orangutan Trekking Packages: Prices & Itineraries ${priceYear}`,
     pageDescription: "Compare all official Bukit Lawang orangutan trek packages. Review duration, trail intensity, river campsites, tube rafting returns, and EUR prices per person.",
     heroKicker: "Trek details",
     heroHeading: "Orangutan trekking in Bukit Lawang: compare every package before you book",
@@ -95,7 +96,7 @@ export const trekLabels: Record<
       price: "Preis",
       bestFor: "Ideal für"
     },
-    pageTitle: "Orang-Utan-Trekking Bukit Lawang: Pakete, Preise & Routen 2026",
+    pageTitle: `Orang-Utan-Trekking Bukit Lawang: Pakete, Preise & Routen ${priceYear}`,
     pageDescription: "Vergleiche alle offiziellen Orang-Utan-Trekking-Touren in Bukit Lawang. Dauer, Fitnesslevel, Fluss-Camps, Rafting und Preise im Überblick.",
     heroKicker: "Touren-Details",
     heroHeading: "Orang-Utan-Trekking in Bukit Lawang: alle Touren im Vergleich vor deiner Buchung",
@@ -125,7 +126,7 @@ export const trekLabels: Record<
       price: "Tarif",
       bestFor: "Idéal pour"
     },
-    pageTitle: "Trek Orang-Outan Bukit Lawang : Formules, Prix & Itinéraires 2026",
+    pageTitle: `Trek Orang-Outan Bukit Lawang : Formules, Prix & Itinéraires ${priceYear}`,
     pageDescription: "Comparez tous les forfaits de trek avec les orangs-outans à Bukit Lawang. Durée, niveau d'effort, bivouacs en rivière, rafting et tarifs en euros.",
     heroKicker: "Détails des treks",
     heroHeading: "Trek orang-outan à Bukit Lawang : comparez chaque formule avant de réserver",
@@ -155,7 +156,7 @@ export const trekLabels: Record<
       price: "Prijs",
       bestFor: "Ideaal voor"
     },
-    pageTitle: "Orang-oetan Trekking Bukit Lawang: Pakketten, Prijzen & Routes 2026",
+    pageTitle: `Orang-oetan Trekking Bukit Lawang: Pakketten, Prijzen & Routes ${priceYear}`,
     pageDescription: "Vergelijk alle officiële orang-oetan trekkings in Bukit Lawang. Duur, zwaarte, rivierkampen, tube rafting en heldere prijzen per persoon.",
     heroKicker: "Trekdetails",
     heroHeading: "Orang-oetan trekking in Bukit Lawang: vergelijk alle pakketten voor je boekt",
@@ -185,7 +186,7 @@ export const trekLabels: Record<
       price: "价格",
       bestFor: "适合人群"
     },
-    pageTitle: "武吉拉旺红毛猩猩徒步套餐：路线、价格与行程 2026",
+    pageTitle: `武吉拉旺红毛猩猩徒步套餐：路线、价格与行程 ${priceYear}`,
     pageDescription: "全面对比武吉拉旺官方红毛猩猩徒步路线。查看徒步时长、难度、河畔露营点、轮胎漂流返程及人均欧元价格。",
     heroKicker: "行程路线详情",
     heroHeading: "武吉拉旺红毛猩猩徒步：预订前对比所有雨林套餐",
@@ -215,7 +216,7 @@ export const trekLabels: Record<
       price: "Harga",
       bestFor: "Cocok untuk"
     },
-    pageTitle: "Paket Trekking Orangutan Bukit Lawang: Harga & Rute 2026",
+    pageTitle: `Paket Trekking Orangutan Bukit Lawang: Harga & Rute ${priceYear}`,
     pageDescription: "Bandingkan seluruh paket resmi trekking orangutan di Bukit Lawang. Informasi durasi, tingkat kesulitan, kemah tepi sungai, arung jeram ban, dan rincian harga per orang.",
     heroKicker: "Rincian rute paket",
     heroHeading: "Trekking orangutan di Bukit Lawang: bandingkan semua paket sebelum memesan",

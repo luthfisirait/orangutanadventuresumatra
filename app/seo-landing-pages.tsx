@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, Check, MessageCircle, ShieldCheck } from "lucide-react";
+import { priceYear } from "./content/price-year";
 import { ReviewSnippets } from "./components/review-snippets";
 import { TrackedLink } from "./components/tracked-link";
 import type { GoogleReviewsData } from "./google-reviews";
@@ -67,7 +68,7 @@ const landingPages: Record<string, LandingPage> = {
   sumatraOrangutanTour: {
     slug: "sumatra-orangutan-tour",
     title: "Sumatra Orangutan Tour",
-    metaTitle: "Sumatra Orangutan Tours: Trek Options & 2026 Prices",
+    metaTitle: `Sumatra Orangutan Tours: Trek Options & ${priceYear} Prices`,
     metaDescription:
       "Compare Sumatra orangutan tours from Bukit Lawang. See 4-hour to 5-day treks, ethical wildlife rules, camps, rafting, and clear EUR prices.",
     heroKicker: "Compare routes and prices",
